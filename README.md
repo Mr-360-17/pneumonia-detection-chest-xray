@@ -1,35 +1,34 @@
-# Titanic EDA
+﻿# Pneumonia Detection from Chest X-Rays
 
-Exploratory Data Analysis of the Titanic passenger dataset — a reproducible notebook showing who survived and why.
+NNDL open-ended project by **Nand P Bhojani** (NNM24AM034).
 
-## What I Did
+Classifies chest X-rays as NORMAL or PNEUMONIA, comparing a CNN trained from scratch with MobileNetV2 transfer learning.
 
-Loaded the public Titanic dataset (sourced directly via URL, no local CSV needed), cleaned missing values with documented reasoning, and produced a focused set of visualisations answering the survival question across passenger class, sex, age, and fare.
+## Dataset
+[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) by Paul Mooney, CC BY 4.0. Paediatric patients. The notebook downloads it.
 
-## Key Findings
+The original train and validation folders are merged and re-split about 85:15, grouped by the patient ID in the file name.
 
-- **Sex** is the strongest single predictor: women survived at ~74 % vs ~19 % for men.
-- **Class** amplifies the pattern: 1st-class women survived at ~97 %; 3rd-class men at ~14 %.
-- **Age** matters most at the extremes — children (< 10) were prioritised; elderly men had the lowest survival rates of all.
-- **Fare** correlates with survival but largely proxies class rather than adding independent signal.
+## Results (624 test images)
 
-## What I'd Do Next
+| Metric | CNN | MobileNetV2 |
+|---|---|---|
+| Accuracy | 0.651 | **0.873** |
+| Precision | 0.642 | **0.843** |
+| Sensitivity | **0.997** | 0.979 |
+| Specificity | 0.073 | **0.697** |
+| F1 score | 0.781 | **0.906** |
+| ROC-AUC | 0.899 | **0.968** |
 
-- Engineer features (title extraction from Name, family-size grouping) and run a logistic regression baseline.
-- Investigate the 77 % missing Cabin data — is it structurally related to class/survival?
-- Build a proper train/validation split and track a simple benchmark score.
+The CNN labels almost every image as pneumonia, so its high sensitivity is not useful on its own.
 
-## How to Run
+## How to run
+1. Open the notebook in Google Colab.
+2. Select **Runtime > Change runtime type > T4 GPU**.
+3. Select **Runtime > Run all**.
 
-```bash
-git clone https://github.com/<your-username>/titanic-eda.git
-cd titanic-eda
-pip install -r requirements.txt
-jupyter notebook titanic_eda.ipynb
-```
-
-Then: **Kernel → Restart & Run All**. The notebook fetches the dataset from a public URL, so no local CSV is required.
-
-## Tech
-
-Python · Pandas · NumPy · Matplotlib · Seaborn · Jupyter
+## Limitations
+- Data from young children at one source; may not generalise.
+- About 30% of normal test images are flagged as pneumonia.
+- One training run with one seed.
+- Student project, **not a medical diagnostic tool**.
